@@ -1,7 +1,17 @@
+from app.agent.providers.openai_provider import OpenAIProvider
 from app.agent.schemas import AgentRequest, AgentResponse
 
+provider = OpenAIProvider()
 
-def process_message(request: AgentRequest) -> AgentResponse:
+
+async def process_message(
+    request: AgentRequest,
+) -> AgentResponse:
+
+    response = await provider.generate(
+        request.message
+    )
+
     return AgentResponse(
-        response=f"Recibí tu mensaje: {request.message}"
+        response=response
     )

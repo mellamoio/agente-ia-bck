@@ -16,8 +16,8 @@ router = APIRouter(
     "/chat",
     response_model=AgentResponse,
 )
-def chat(
+async def chat(
     request: AgentRequest,
     current_user: User = Depends(get_current_user),
 ):
-    return process_message(request)
+    return await process_message(request)
